@@ -1,0 +1,81 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 1rem; /* Respects standard 16px default or user preference */
+  line-height: 1.5;
+  background: #f4f6f8;
+  color: #18202c;
+}
+
+.page {
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 1.75rem;
+}
+
+.header h1 {
+  margin: 0 0 0.5rem;
+  /* Scales smoothly between 1.5rem (24px) and 2.5rem (40px) */
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.measure {
+  max-width: 58ch;
+  margin: 0 0 1rem;
+  color: #374151;
+}
+
+code {
+  font-size: 0.9em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #d1d5db; /* Crisp 1px hairline border */
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+
+.card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.55em 1em; /* Scales relative to .btn font-size */
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: #1f2937;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.btn--large {
+  font-size: 1.125rem; /* Its padding and gap automatically grow via em */
+}

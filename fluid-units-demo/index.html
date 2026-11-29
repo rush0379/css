@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fluid Relative Units Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1>Fluid Relative Units Demo</h1>
+        <p class="measure">
+          Using <code>rem</code>, <code>em</code>, <code>ch</code>, and
+          <code>clamp()</code> keeps typography and layout spacing adaptable
+          while reserving <code>px</code> for crisp hairlines.
+        </p>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Readable Measure (<code>ch</code>)</h2>
+          <p class="measure">
+            Capping line length around <code>55ch</code>–<code>65ch</code> keeps
+            long sentences comfortable for the eye to track across wide screens.
+          </p>
+          <button class="btn">Action Button</button>
+        </section>
+
+        <section class="card">
+          <h2>Component Scale (<code>em</code>)</h2>
+          <p class="measure">
+            Button padding and gaps written in <code>em</code> scale naturally
+            when the button's own font size changes.
+          </p>
+          <button class="btn btn--large">Larger Button</button>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
