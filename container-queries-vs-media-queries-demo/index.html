@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Viewport Media Queries vs. Named @container Queries</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <h1>Viewport MQ vs. Named <code>@container</code> Demo</h1>
+        <p>
+          Resize the window to watch the global page grid and root typography
+          adapt via viewport media queries, while the exact same
+          <code>.profile-card</code> component adapts independently inside wide
+          and narrow named containers.
+        </p>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="main-region" aria-labelledby="main-region-heading">
+        <h2 id="main-region-heading">Wide Container (Main Column)</h2>
+        <div class="card-slot card-slot--wide">
+          <article class="profile-card">
+            <div class="profile-card__avatar" aria-hidden="true">AL</div>
+            <div class="profile-card__body">
+              <h3>Ada Lovelace</h3>
+              <p class="profile-card__role">Analytical Engine Architect</p>
+              <p class="profile-card__bio">
+                Inside the wide container, <code>@container card-slot</code>
+                has enough inline space to switch this card into a horizontal
+                two-column layout.
+              </p>
+            </div>
+            <button type="button" class="profile-card__action">
+              View Notes
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <aside class="sidebar-region" aria-labelledby="sidebar-region-heading">
+        <h2 id="sidebar-region-heading">Narrow Container (Sidebar)</h2>
+        <div class="card-slot card-slot--narrow">
+          <article class="profile-card">
+            <div class="profile-card__avatar" aria-hidden="true">AL</div>
+            <div class="profile-card__body">
+              <h3>Ada Lovelace</h3>
+              <p class="profile-card__role">Analytical Engine Architect</p>
+              <p class="profile-card__bio">
+                Even on a wide desktop screen, this identical card sits inside a
+                narrow <code>card-slot</code> container, so it stays stacked.
+              </p>
+            </div>
+            <button type="button" class="profile-card__action">
+              View Notes
+            </button>
+          </article>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>
