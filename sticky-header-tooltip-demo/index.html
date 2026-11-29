@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Position Rules Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Sticky Header (<code>position: sticky</code>)</h1>
+      <p>
+        Scroll down—this bar stays pinned at the top while the list items below
+        move.
+      </p>
+    </header>
+
+    <main class="page">
+      <section class="demo-section">
+        <h2>Position Behavior Examples</h2>
+
+        <ul class="demo-list">
+          <li class="item">
+            <div class="tip-anchor">
+              <button type="button" class="tip-btn" aria-describedby="tip-1">
+                Info
+              </button>
+              <span id="tip-1" role="tooltip" class="tip-popup">
+                Floats via <code>position: absolute</code> inside a
+                <code>position: relative</code> wrapper without pushing text
+                apart.
+              </span>
+            </div>
+            <h3>
+              Anchored Tooltip (<code>relative</code> + <code>absolute</code>)
+            </h3>
+            <p>
+              Hover or focus <strong>Info</strong> to see the floating tooltip
+              pop out over the card without shifting flow.
+            </p>
+          </li>
+
+          <li class="item">
+            <h3>Normal Flow Spacing (<code>gap</code>)</h3>
+            <p>
+              Items sit in a vertical flex column using <code>gap</code>, so
+              adding content naturally pushes later items down.
+            </p>
+          </li>
+
+          <li class="item">
+            <h3>Scroll Item A</h3>
+            <p>
+              Extra content so the page scrolls and you can watch the sticky
+              header stay anchored at the top.
+            </p>
+          </li>
+
+          <li class="item">
+            <h3>Scroll Item B</h3>
+            <p>
+              Notice how the header stays visible while the list items pass
+              underneath it.
+            </p>
+          </li>
+
+          <li class="item">
+            <h3>Scroll Item C</h3>
+            <p>
+              Keep scrolling to verify the sticky header behavior down the page.
+            </p>
+          </li>
+
+          <li class="item">
+            <h3>Scroll Item D</h3>
+            <p>
+              No <code>position: relative</code> offsets are used to fake
+              spacing between these items.
+            </p>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
