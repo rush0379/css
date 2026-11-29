@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>:where() Pseudo-Class Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1>:where() Zero-Specificity Demo</h1>
+        <p>
+          :where() adds <strong>0 specificity</strong>, so a normal class placed
+          earlier in the CSS still overrides it cleanly.
+        </p>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Default Card</h2>
+          <p>Gets all its styles from :where(.card) and :where(.btn).</p>
+          <button class="btn">Default Button</button>
+        </section>
+
+        <section class="card card--accent">
+          <h2>Accent Card</h2>
+          <p>
+            .card--accent overrides background and border-color, while keeping
+            padding and radius from :where(.card).
+          </p>
+          <button class="btn btn--accent">Accent Button</button>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
