@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avoid CSS @import Chains Demo</title>
+
+    <!-- Discovered immediately in <head> and fetched in parallel -->
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1>Direct <code>&lt;link&gt;</code> vs. <code>@import</code></h1>
+        <p class="measure">
+          Stylesheets are placed directly in <code>&lt;head&gt;</code> via
+          <code>&lt;link rel="stylesheet"&gt;</code> so the browser discovers
+          and fetches them in parallel instead of waiting on an
+          <code>@import</code> chain.
+        </p>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Parallel Discovery</h2>
+          <p class="measure">
+            The browser's preload scanner finds both <code>theme.css</code> and
+            <code>style.css</code> right away when parsing HTML.
+          </p>
+        </section>
+
+        <section class="card card--highlight">
+          <h2>Theme Tokens + Layout</h2>
+          <p class="measure">
+            <code>theme.css</code> defines color tokens while
+            <code>style.css</code> handles layout—without <code>@import</code>.
+          </p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
