@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light dark;
+
+  /* Base oklch() palette tokens */
+  --brand-hue: 255;
+  --accent-light: oklch(58% 0.19 var(--brand-hue));
+  --accent-dark: oklch(72% 0.16 var(--brand-hue));
+
+  /* Fallback tokens for browsers without light-dark() */
+  --surface: oklch(98% 0 0);
+  --card-bg: oklch(100% 0 0);
+  --text: oklch(20% 0 0);
+  --muted: oklch(45% 0 0);
+  --border: oklch(86% 0 0);
+  --accent: var(--accent-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: oklch(15% 0 0);
+    --card-bg: oklch(20% 0 0);
+    --text: oklch(93% 0 0);
+    --muted: oklch(70% 0 0);
+    --border: oklch(30% 0 0);
+    --accent: var(--accent-dark);
+  }
+}
+
+/* Native light-dark() when supported */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --surface: light-dark(oklch(98% 0 0), oklch(15% 0 0));
+    --card-bg: light-dark(oklch(100% 0 0), oklch(20% 0 0));
+    --text: light-dark(oklch(20% 0 0), oklch(93% 0 0));
+    --muted: light-dark(oklch(45% 0 0), oklch(70% 0 0));
+    --border: light-dark(oklch(86% 0 0), oklch(30% 0 0));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-block: 2.5rem;
+  padding-inline: 1.25rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.5;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.page {
+  max-inline-size: 42rem;
+  margin-inline: auto;
+}
+
+.subtitle {
+  color: var(--muted);
+}
+
+.card {
+  padding-block: 1.5rem;
+  padding-inline: 1.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-start: 1rem;
+}
+
+.btn {
+  padding-block: 0.55em;
+  padding-inline: 1em;
+  font: inherit;
+  font-weight: 600;
+  color: oklch(99% 0.01 var(--brand-hue));
+  background: var(--accent);
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: color-mix(in oklch, var(--accent), black 15%);
+}
+
+.badge {
+  padding-block: 0.25em;
+  padding-inline: 0.65em;
+  font-size: 0.875rem;
+  color: var(--accent);
+  background: color-mix(in oklch, var(--accent), transparent 85%);
+  border-radius: 999px;
+}

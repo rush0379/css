@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color & Variables Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1>
+          <code>oklch()</code>, <code>light-dark()</code> &amp;
+          <code>color-mix()</code>
+        </h1>
+        <p class="subtitle">
+          Toggle your OS/browser light or dark preference to see tokens switch
+          without duplicating component rules.
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>Design System Card</h2>
+        <p>
+          Surface and text adapt automatically, while hover and badge tints are
+          derived with <code>color-mix()</code>.
+        </p>
+        <div class="actions">
+          <button class="btn">Primary Action</button>
+          <span class="badge">oklch + light-dark</span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
