@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accessibility Integration Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1>Accessibility Integration Demo</h1>
+        <p>
+          Uses high-contrast text, clear <code>:focus-visible</code> indicators,
+          native controls with <code>accent-color</code>,
+          <code>prefers-contrast: more</code> support, and flexible relative
+          sizing.
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>Notification Preferences</h2>
+        <p class="hint">
+          Tab through the controls below to see keyboard focus rings, or adjust
+          browser/OS font size and high-contrast settings.
+        </p>
+
+        <div class="controls">
+          <label class="control-row">
+            <input type="checkbox" checked />
+            <span>Email me when a build finishes</span>
+          </label>
+
+          <label class="control-row">
+            <input type="radio" name="digest" checked />
+            <span>Daily summary</span>
+          </label>
+
+          <label class="control-row">
+            <input type="radio" name="digest" />
+            <span>Weekly summary</span>
+          </label>
+
+          <label class="slider-group">
+            <span>Alert volume</span>
+            <input type="range" min="0" max="100" value="70" />
+          </label>
+        </div>
+
+        <button class="btn" type="button">Save Preferences</button>
+      </section>
+    </main>
+  </body>
+</html>

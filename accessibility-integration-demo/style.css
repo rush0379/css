@@ -1,0 +1,152 @@
+:root {
+  color-scheme: light dark;
+  /* Chosen so text/muted/accent values maintain strong contrast against surfaces */
+  --bg: light-dark(oklch(98% 0 0), oklch(14% 0 0));
+  --surface: light-dark(oklch(100% 0 0), oklch(19% 0 0));
+  --text: light-dark(oklch(18% 0 0), oklch(95% 0 0));
+  --muted: light-dark(oklch(40% 0 0), oklch(76% 0 0));
+  --border: light-dark(oklch(75% 0 0), oklch(36% 0 0));
+  --accent: light-dark(oklch(46% 0.19 255), oklch(72% 0.16 255));
+  --on-accent: oklch(99% 0.01 255);
+  --focus-ring: light-dark(oklch(38% 0.21 255), oklch(80% 0.15 255));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Keep root font-size flexible so user browser/OS font scaling works naturally */
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  padding-block: 2.5rem;
+  padding-inline: 1.25rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page {
+  max-inline-size: 42rem;
+  margin-inline: auto;
+}
+
+.header {
+  margin-block-end: 1.5rem;
+
+  & h1 {
+    margin-block: 0 0.4rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+
+  & p {
+    margin-block: 0;
+    color: var(--muted);
+  }
+}
+
+.card {
+  /* Avoid fixed height so larger font sizes expand the card cleanly */
+  min-block-size: auto;
+  padding-block: 1.5rem;
+  padding-inline: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+
+  & h2 {
+    margin-block: 0 0.35rem;
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+
+  & .hint {
+    margin-block: 0 1.25rem;
+    color: var(--muted);
+  }
+}
+
+.controls {
+  display: grid;
+  gap: 0.85rem;
+  margin-block-end: 1.5rem;
+
+  /* Styles native checkboxes, radios, and range sliders */
+  & input {
+    accent-color: var(--accent);
+  }
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+
+  & input[type="checkbox"],
+  & input[type="radio"] {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    margin: 0;
+    flex-shrink: 0;
+  }
+}
+
+.slider-group {
+  display: grid;
+  gap: 0.35rem;
+  max-inline-size: 20rem;
+
+  & input[type="range"] {
+    inline-size: 100%;
+    margin: 0;
+  }
+}
+
+.btn {
+  padding-block: 0.6em;
+  padding-inline: 1.1em;
+  font: inherit;
+  font-weight: 600;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+/* Clear keyboard focus ring without removing native accessibility */
+:is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Strengthen borders and contrast when high contrast is requested */
+@media (prefers-contrast: more) {
+  :root {
+    --bg: light-dark(oklch(100% 0 0), oklch(0% 0 0));
+    --surface: light-dark(oklch(100% 0 0), oklch(8% 0 0));
+    --text: light-dark(oklch(0% 0 0), oklch(100% 0 0));
+    --muted: light-dark(oklch(25% 0 0), oklch(88% 0 0));
+    --border: light-dark(oklch(20% 0 0), oklch(85% 0 0));
+    --accent: light-dark(oklch(38% 0.21 255), oklch(78% 0.16 255));
+  }
+
+  .card {
+    border-width: 2px;
+  }
+
+  .btn {
+    border-color: var(--text);
+  }
+}
