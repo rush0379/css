@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <style>
+      .grid-container {
+        display: grid;
+        /* 1st column is fixed at 150px. 
+       The remaining space is split into 3 parts: 1 part for col 2, 2 parts for col 3. */
+        grid-template-columns: 150px 1fr 2fr;
+        gap: 10px;
+        background-color: #f0f0f0;
+        padding: 10px;
+      }
+
+      .box {
+        background-color: #3b82f6;
+        color: white;
+        padding: 20px;
+        font-family: sans-serif;
+        text-align: center;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid-container">
+      <div class="box">150px (Fixed)</div>
+      <div class="box">1fr (1 Share)</div>
+      <div class="box">2fr (2 Shares)</div>
+    </div>
+  </body>
+</html>
