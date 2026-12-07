@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Performance &amp; Motion Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1>Performance &amp; Motion Demo</h1>
+        <p>
+          Reserves media space with <code>aspect-ratio</code>, animates only
+          <code>transform</code> and <code>opacity</code>, scopes
+          <code>will-change</code> to active states, and respects
+          <code>prefers-reduced-motion</code>.
+        </p>
+      </header>
+
+      <section class="card">
+        <!-- Reserves a 16:9 slot before content/media finishes sizing -->
+        <div class="media-slot" aria-label="16 by 9 reserved preview frame">
+          <span>16:9 Reserved Frame</span>
+        </div>
+
+        <h2>Smooth Card Motion</h2>
+        <p>
+          Hover or focus the button to see a lightweight
+          <code>transform</code> and <code>opacity</code> transition—no layout
+          properties animated.
+        </p>
+
+        <button class="btn" type="button">Launch Preview</button>
+      </section>
+    </main>
+  </body>
+</html>

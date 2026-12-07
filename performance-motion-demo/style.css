@@ -1,0 +1,118 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(oklch(97% 0 0), oklch(15% 0 0));
+  --surface: light-dark(oklch(100% 0 0), oklch(20% 0 0));
+  --text: light-dark(oklch(20% 0 0), oklch(93% 0 0));
+  --muted: light-dark(oklch(46% 0 0), oklch(70% 0 0));
+  --border: light-dark(oklch(85% 0 0), oklch(30% 0 0));
+  --accent: light-dark(oklch(55% 0.18 255), oklch(70% 0.16 255));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-block: 2.5rem;
+  padding-inline: 1.25rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page {
+  max-inline-size: 42rem;
+  margin-inline: auto;
+}
+
+.header {
+  margin-block-end: 1.5rem;
+
+  & h1 {
+    margin-block: 0 0.4rem;
+    line-height: 1.2;
+  }
+
+  & p {
+    margin-block: 0;
+    color: var(--muted);
+  }
+}
+
+.card {
+  padding-block: 1.25rem;
+  padding-inline: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+
+  & h2 {
+    margin-block: 1rem 0.4rem;
+    line-height: 1.25;
+  }
+
+  & p {
+    margin-block: 0 1rem;
+    color: var(--muted);
+  }
+}
+
+/* Reserves space upfront so layout doesn't jump when media/content loads */
+.media-slot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  inline-size: 100%;
+  border-radius: 0.5rem;
+  background: color-mix(in oklch, var(--accent), transparent 88%);
+  border: 1px dashed color-mix(in oklch, var(--accent), transparent 55%);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Only transform and opacity are transitioned */
+.btn {
+  padding-block: 0.55em;
+  padding-inline: 1em;
+  font: inherit;
+  font-weight: 600;
+  color: oklch(99% 0.01 255);
+  background: var(--accent);
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transform: translateY(0);
+  opacity: 1;
+  transition:
+    transform 160ms ease,
+    opacity 160ms ease;
+
+  /* Hints transform only while actively hovered or keyboard-focused */
+  &:hover,
+  &:focus-visible {
+    will-change: transform;
+    transform: translateY(-2px);
+    opacity: 0.92;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+    will-change: auto;
+
+    &:hover,
+    &:focus-visible {
+      transform: none;
+      will-change: auto;
+    }
+  }
+}
