@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Markup Cleanliness Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1 class="heading">Markup Cleanliness</h1>
+      <p class="subtitle">
+        No extra <code>&lt;div&gt;</code> or <code>&lt;span&gt;</code> tags for
+        the accent bar, status dot, or card corner tint—CSS renders them via
+        <code>::before</code> and <code>::after</code>.
+      </p>
+
+      <section class="panel">
+        <h2 class="status">System Online</h2>
+        <p>
+          The dot before the title is <code>::before</code>, and the subtle
+          top-right accent wash is <code>::after</code>.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
