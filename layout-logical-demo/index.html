@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layout & Logical Properties Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1>Grid, Subgrid, Flex <code>gap</code> &amp; Logical Properties</h1>
+        <p class="measure">
+          Cards use <code>subgrid</code> so their tags and buttons line up
+          across rows, while Flex handles 1D tag alignment with
+          <code>gap</code>.
+        </p>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Short Title</h2>
+          <p class="measure">Short text.</p>
+          <div class="tags">
+            <span class="tag">Grid</span>
+            <span class="tag">minmax()</span>
+          </div>
+          <button class="btn">Inspect</button>
+        </section>
+
+        <section class="card">
+          <h2>Slightly Longer Card Heading</h2>
+          <p class="measure">
+            This card has a much longer paragraph so its row track grows taller,
+            pushing the tags and button down—and with
+            <code>subgrid</code> active, the neighboring card's tags and button
+            line up right along with it.
+          </p>
+          <div class="tags">
+            <span class="tag">Subgrid</span>
+            <span class="tag">Flex gap</span>
+            <span class="tag">Logical</span>
+          </div>
+          <button class="btn">Inspect</button>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

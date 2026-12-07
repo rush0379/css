@@ -1,0 +1,100 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-block: clamp(1rem, 3vw, 2.5rem);
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  background: #f4f6f8;
+  color: #18202c;
+}
+
+.page {
+  max-inline-size: 64rem;
+  margin-inline: auto;
+}
+
+.header {
+  margin-block-end: 1.5rem;
+}
+
+.header h1 {
+  margin-block: 0 0.4rem;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.measure {
+  max-inline-size: 58ch;
+  margin-block: 0;
+  color: #374151;
+}
+
+code {
+  font-size: 0.9em;
+}
+
+/* 2D layout using minmax() for flexible columns */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.25rem;
+}
+
+/* 4 child elements: h2, p, .tags, .btn -> span 4 subgrid rows */
+.card {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  gap: 0.75rem;
+  padding-block: 1.25rem;
+  padding-inline: 1.25rem;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.75rem;
+}
+
+.card h2 {
+  margin-block: 0;
+  font-size: 1.2rem;
+}
+
+/* 1D horizontal row of tags using Flexbox + gap */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tag {
+  padding-block: 0.2em;
+  padding-inline: 0.55em;
+  font-size: 0.85rem;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-radius: 0.35rem;
+}
+
+.btn {
+  justify-self: start;
+  align-self: end;
+  padding-block: 0.5em;
+  padding-inline: 0.95em;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: #1f2937;
+  border: 0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
