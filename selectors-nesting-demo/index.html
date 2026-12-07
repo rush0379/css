@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selectors &amp; Nesting Demo</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1>Selectors &amp; Nesting Demo</h1>
+        <p>
+          See native <code>&amp;</code> nesting, <code>:has()</code> state
+          styling, <code>:is()</code> grouping, and zero-specificity
+          <code>:where()</code>.
+        </p>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Standard Card</h2>
+          <p>No badge inside this card, so it uses default card styling.</p>
+          <button class="btn">Select</button>
+        </section>
+
+        <section class="card">
+          <span class="badge">Featured</span>
+          <h2>Card With Badge (:has)</h2>
+          <p>
+            Because this card <code>:has(.badge)</code>, CSS highlights its
+            border and subtle tint automatically—no extra class on
+            <code>&lt;section&gt;</code> needed.
+          </p>
+          <button class="btn">Select</button>
+        </section>
+
+        <section class="card">
+          <h2>Interactive Toggle (:has)</h2>
+          <p>Check the box to style this card via parent state:</p>
+          <label class="check-row">
+            <input type="checkbox" />
+            <span>Mark item as active</span>
+          </label>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
